@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Anandra Hardyansyah — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Hidup & Efek Kursor -->
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
+  <div class="cursor-bubble" id="cursorBubble" aria-hidden="true"></div>
+  <div class="pop-touch-layer" id="popTouchLayer" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       ANIMASI PEMBUKA: AUTO LOADING BOOSTER PACK -> SOBEK -> NYANTOL
+       ========================================================= -->
+  <div class="booster-overlay" id="boosterPackOverlay" role="dialog" aria-modal="true" aria-label="Membuka Booster Pack Portofolio">
+    <!-- Canvas Khusus Partikel Sobekan Foil -->
+    <canvas id="boosterTearCanvas" class="booster-tear-canvas" aria-hidden="true"></canvas>
+
+    <button type="button" class="booster-skip-btn edge-glow" id="boosterSkipBtn">
+      Lewati &rarr;
+    </button>
+
+    <div class="booster-stage">
+      <div class="booster-pack" id="boosterPack" aria-label="Booster Pack Portofolio">
+        <!-- Kartu yang Muncul dari Dalam Bungkus Saat Disobek -->
+        <div class="booster-peek-card" id="boosterPeekCard" aria-hidden="true">
+          <span class="peek-card-grommet"></span>
+          <img
+            src="kartu pokemon.jpeg"
+            alt=""
+            draggable="false"
+            onerror="this.style.display='none';"
+          />
+          <div class="peek-card-sheen"></div>
+        </div>
+
+        <!-- Bagian Atas Bungkus (Sobekan / Tear Strip) -->
+        <div class="booster-tear-top" id="boosterTearTop">
+          <div class="booster-crimp-top" aria-hidden="true"></div>
+          <div class="booster-tear-content">
+            <span class="tear-arrows">&raquo;&raquo;</span>
+            <span class="tear-label">OPENING PACK</span>
+            <span class="tear-arrows">&raquo;&raquo;</span>
+          </div>
+          <div class="booster-tear-line" aria-hidden="true"></div>
+        </div>
+
+        <!-- Kilatan Cahaya Saat Garis Sobekan Terbuka -->
+        <div class="booster-tear-flash" id="boosterTearFlash" aria-hidden="true"></div>
+
+        <!-- Badan Utama Bungkus Booster Pack -->
+        <div class="booster-body" id="boosterBody">
+          <div class="booster-foil-sheen" id="boosterFoilSheen" aria-hidden="true"></div>
+
+          <div class="booster-top-meta">
+            <span class="booster-series">SERIES 01 // 2026</span>
+            <span class="booster-rarity">ULTRA RARE</span>
+          </div>
+
+          <div class="booster-emblem">
+            <div class="booster-emblem-ring">
+              <span class="booster-monogram">AH</span>
+            </div>
+            <span class="booster-edition-tag">COLLECTOR EDITION</span>
+            <h2 class="booster-pack-title">ANANDRA<br /><em>PORTFOLIO</em></h2>
+            <p class="booster-pack-sub">Visual Designer &amp; Creative Dev</p>
+          </div>
+
+          <div class="booster-bottom-meta">
+            <span>SISTEM INFORMASI &bull; UMB</span>
+            <span class="booster-card-count">1 SPECIAL ID CARD INSIDE</span>
+          </div>
+
+          <div class="booster-crimp-bottom" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Indikator Loading 0% - 100% (2.2 Detik) -->
+      <div class="booster-loader" id="boosterLoader" aria-live="polite">
+        <div class="booster-loader-track">
+          <div class="booster-loader-fill" id="boosterLoaderFill"></div>
+        </div>
+        <div class="booster-loader-meta">
+          <span class="booster-loader-status" id="boosterLoaderStatus">MEMUAT BOOSTER PACK...</span>
+          <span class="booster-loader-percent" id="boosterLoaderPercent">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigasi Kapsul Mengambang -->
+  <header class="topbar">
+    <nav class="nav-pill" id="navLinks" aria-label="Navigasi Utama">
+      <span class="nav-active-pill" id="navActivePill" aria-hidden="true"></span>
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HERO / HOME -->
+    <section id="home" class="section hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title hero-animate" style="--stagger: 0;">
+          Welcome to<br />
+          <em>My Portfolio</em>
+        </h1>
+        <p class="hero-subtitle hero-animate" style="--stagger: 1;">
+          Visual Designer &amp; Creative Developer
+        </p>
+        <p class="hero-lead hero-animate" style="--stagger: 2;">
+          Berawal dari hobi mengedit dan mendesain, saya belajar menuangkan imajinasi menjadi sebuah karya. Dari sekadar mencoba berbagai aplikasi, tumbuh rasa ingin tahu untuk terus berkreasi, bereksperimen, dan menghasilkan sesuatu yang bernilai seni dan fungsional dalam balutan kode.
+        </p>
+        <div class="hero-actions hero-animate" style="--stagger: 3;">
+          <a href="#portfolio" class="btn btn-primary edge-glow">Lihat portofolio</a>
+          <a href="#contact" class="btn btn-secondary edge-glow">Hubungi Saya</a>
+        </div>
+      </div>
+
+      <!-- Stage ID Card 2 Sisi dengan Rantai Gantungan Kunci Stabil & Responsif -->
+      <div class="lanyard-stage hero-animate is-awaiting-card" id="lanyardStage" style="--stagger: 1;">
+        <svg class="lanyard-svg" id="lanyardSvg" viewBox="0 0 420 560" aria-hidden="true">
+          <defs>
+            <linearGradient id="silverRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f3f8f4" />
+              <stop offset="45%" stop-color="#b9cbbd" />
+              <stop offset="100%" stop-color="#6b8270" />
+            </linearGradient>
+            <linearGradient id="silverDarkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#d2e0d5" />
+              <stop offset="100%" stop-color="#536858" />
+            </linearGradient>
+          </defs>
+
+          <!-- Ring Gantungan Utama di Atas -->
+          <circle cx="210" cy="40" r="24" fill="none" stroke="url(#silverRingGrad)" stroke-width="5.5" />
+          <circle cx="210" cy="40" r="19" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" />
+
+          <!-- Mata Rantai Dinamis (Diisi oleh script.js) -->
+          <g id="chainLinksGroup"></g>
+
+          <!-- Pengait Bawah ke Lubang Grommet Kartu -->
+          <g id="bottomJumpRing" transform="translate(210, 202)">
+            <rect x="-5" y="-12" width="10" height="22" rx="5" fill="none" stroke="url(#silverRingGrad)" stroke-width="3.6" />
+          </g>
+        </svg>
+
+        <div class="badge-pivot" id="badgePivot">
+          <div class="id-card-3d" id="idCard3D" title="Tarik bebas ke mana saja atau klik untuk membalik kartu">
+            <div class="id-card-flipper">
+              <!-- Sisi Depan ID Card -->
+              <div class="card-face card-front">
+                <span class="card-grommet" aria-hidden="true"></span>
+                <img
+                  src="kartu pokemon.jpeg"
+                  alt="ID Card Depan Muhammad Anandra Hardyansyah"
+                  class="id-card-img"
+                  draggable="false"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="id-card-fallback" style="display:none;">
+                  <span class="fallback-badge">ID CARD DEPAN</span>
+                  <strong>Muhammad Anandra Hardyansyah</strong>
+                  <span>NPM: 2657201008</span>
+                </div>
+                <div class="card-sheen"><span class="card-sheen-glare"></span></div>
+              </div>
+
+              <!-- Sisi Belakang ID Card -->
+              <div class="card-face card-back">
+                <span class="card-grommet" aria-hidden="true"></span>
+                <img
+                  src="id-belakang.png"
+                  alt="ID Card Belakang Muhammad Anandra Hardyansyah"
+                  class="id-card-img"
+                  draggable="false"
+                  onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='kartu belakang.jpeg';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+                />
+                <div class="id-card-fallback" style="display:none;">
+                  <span class="fallback-badge">ID CARD BELAKANG</span>
+                  <strong>Sistem Informasi</strong>
+                  <span>Universitas Muhammadiyah Bengkulu</span>
+                </div>
+                <div class="card-sheen"><span class="card-sheen-glare"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME -->
+    <section id="about" class="section about-section">
+      <div class="about-header" data-reveal>
+        <span class="section-tag bubble-glow">01 / ABOUT ME</span>
+        <h2>Tentang Saya</h2>
+        <p>Mengenal lebih dekat profil akademik, kreativitas visual, dan perjalanan pendidikan saya.</p>
+      </div>
+
+      <!-- 3 Kolom Atas: Kartu Kiri | Foto Tengah (Klik untuk Transisi ke Kartu) | Kartu Kanan -->
+      <div class="about-intro-trio" data-reveal>
+        <article class="panel intro-card tilt-surface edge-glow bubble-glow">
+          <h3>Personal Introduction</h3>
+          <p>
+            Halo! Nama saya Muhammad Anandra Hardyansyah. Sekarang saya menempuh pendidikan di Program Studi Sistem Informasi di Universitas Muhammadiyah Bengkulu.
+          </p>
+          <p>
+            Saya sangat senang dan penuh akan rasa penasaran dalam mencoba hal baru, dalam bidang desain grafis serta editing multimedia, saya menuangkan ide kedalam karya karya saya di dalam bentuk visual editing video dan photo, senang mencoba hal baru di dunia visual, bagi saya setiap pengalaman adalah kesempatan berharga untuk terus bertumbuh.
+          </p>
+        </article>
+
+        <!-- Foto Tengah Tanpa Asap Aura: Klik untuk Transisi ke Kartu Pokemon -->
+        <div
+          class="about-center-portrait"
+          id="aboutPortraitCard"
+          role="button"
+          tabindex="0"
+          aria-pressed="false"
+          title="Klik foto untuk beralih ke tampilan Kartu ID"
+        >
+          <div class="about-portrait-flipper">
+            <!-- Sisi Foto Profil (foto orang (1).jpg) -->
+            <div class="about-portrait-face about-portrait-front">
+              <img
+                src="foto orang.png"
+                alt="Muhammad Anandra Hardyansyah"
+                class="about-person-img"
+                draggable="false"
+                onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='foto-profil.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+              />
+              <div class="portrait-fallback" style="display:none;">foto orang (1).jpg</div>
+            </div>
+
+            <!-- Sisi Kartu (kartu pokemon.jpeg) Saat Dipencet -->
+            <div class="about-portrait-face about-portrait-back">
+              <img
+                src="kartu pokemon.jpeg"
+                alt="Kartu ID Muhammad Anandra Hardyansyah"
+                class="about-card-img"
+                draggable="false"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="portrait-fallback" style="display:none;">kartu pokemon.jpeg</div>
+            </div>
+          </div>
+        </div>
+
+        <article class="panel whoami-card tilt-surface edge-glow bubble-glow">
+          <div>
+            <h3 class="whoami-title">
+              <svg class="sparkle-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+              </svg>
+              <span>Who Am I?</span>
+            </h3>
+            <p>
+              Seorang pembelajar yang bersemangat penuh rasa ingin tahu dan ingin mencoba dan ingin berkarya serta membuat seni, kreativitas serta konsistensi dalam perjalanan dan pertumbuhan diri.
+            </p>
+          </div>
+          <p class="whoami-tags">#VisualDesign &bull; #Seni berbicara di mana kata tidak dapat di jelaskan</p>
+        </article>
+      </div>
+
+      <!-- 6 Kartu Biodata -->
+      <div class="bio-grid" data-reveal>
+        <div class="bio-card tilt-surface edge-glow bubble-glow">
+          <div class="bio-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M5 20a7 7 0 0 1 14 0" />
+            </svg>
+          </div>
+          <div class="bio-text">
+            <span class="bio-label">Nama Lengkap</span>
+            <strong class="bio-value">Muhammad Anandra Hardyansyah</strong>
+          </div>
+        </div>
+
+        <div class="bio-card tilt-surface edge-glow bubble-glow">
+          <div class="bio-icon" aria-hidden="true">
+            <span class="bio-icon-text">ID</span>
+          </div>
+          <div class="bio-text">
+            <span class="bio-label">NPM</span>
+            <strong class="bio-value">2657201008</strong>
+          </div>
+        </div>
+
+        <div class="bio-card tilt-surface edge-glow bubble-glow">
+          <div class="bio-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+          </div>
+          <div class="bio-text">
+            <span class="bio-label">Program Studi</span>
+            <strong class="bio-value">Sistem Informasi</strong>
+          </div>
+        </div>
+
+        <div class="bio-card tilt-surface edge-glow bubble-glow">
+          <div class="bio-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </div>
+          <div class="bio-text">
+            <span class="bio-label">Universitas</span>
+            <strong class="bio-value">Universitas Muhammadiyah Bengkulu</strong>
+          </div>
+        </div>
+
+        <div class="bio-card tilt-surface edge-glow bubble-glow">
+          <div class="bio-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+              <circle cx="12" cy="11" r="2.5" />
+            </svg>
+          </div>
+          <div class="bio-text">
+            <span class="bio-label">Domisili</span>
+            <strong class="bio-value">Kota Bengkulu, Indonesia</strong>
+          </div>
+        </div>
+
+        <div class="bio-card tilt-surface edge-glow bubble-glow">
+          <div class="bio-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.7 5.8 21 7 14 2 9.3 9 8.5 12 2" />
+            </svg>
+          </div>
+          <div class="bio-text">
+            <span class="bio-label">Status</span>
+            <strong class="bio-value">Active Student</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Skills -->
+      <div class="panel skills-block tilt-surface edge-glow bubble-glow" data-reveal>
+        <h3 class="skills-title">
+          <svg class="bolt-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          <span>Technical Skills</span>
+        </h3>
+
+        <div class="skills-columns">
+          <div class="skills-col">
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span class="skill-name">PixelLab</span>
+                <span class="skill-percent">95%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="--skill-pct: 95%;"></div></div>
+            </div>
+
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span class="skill-name">Canva</span>
+                <span class="skill-percent">88%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="--skill-pct: 88%;"></div></div>
+            </div>
+
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span class="skill-name">CapCut</span>
+                <span class="skill-percent">88%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="--skill-pct: 88%;"></div></div>
+            </div>
+
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span class="skill-name">PicsArt</span>
+                <span class="skill-percent">88%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="--skill-pct: 88%;"></div></div>
+            </div>
+          </div>
+
+          <div class="skills-col">
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span class="skill-name">Microsoft Word</span>
+                <span class="skill-percent">85%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="--skill-pct: 85%;"></div></div>
+            </div>
+
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span class="skill-name">Microsoft Excel</span>
+                <span class="skill-percent">80%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="--skill-pct: 80%;"></div></div>
+            </div>
+
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span class="skill-name">Microsoft PowerPoint</span>
+                <span class="skill-percent">80%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="--skill-pct: 80%;"></div></div>
+            </div>
+
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span class="skill-name">HTML &amp; CSS</span>
+                <span class="skill-percent">70%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="--skill-pct: 70%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="education-block" data-reveal>
+        <h3 class="edu-heading">Education</h3>
+        <div class="edu-list">
+          <div class="edu-card tilt-surface edge-glow bubble-glow">
+            <div class="edu-logo">
+              <img
+                src="umb.png"
+                alt="Logo Universitas Muhammadiyah Bengkulu"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <span class="edu-logo-fallback" style="display:none;">UMB</span>
+            </div>
+            <div class="edu-info">
+              <h4>Universitas Muhammadiyah Bengkulu</h4>
+              <p>S1 Sistem Informasi &bull; 2026 &ndash; Sekarang</p>
+            </div>
+          </div>
+
+          <div class="edu-card tilt-surface edge-glow bubble-glow">
+            <div class="edu-logo">
+              <img
+                src="sman 6.png"
+                alt="Logo SMAN 6 Kota Bengkulu"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <span class="edu-logo-fallback" style="display:none;">SMAN 6</span>
+            </div>
+            <div class="edu-info">
+              <h4>SMA Negeri 6 Kota Bengkulu</h4>
+              <p>SMAN 6 KOTA BENGKULU · 2023 – 2026</p>
+            </div>
+          </div>
+
+          <div class="edu-card tilt-surface edge-glow bubble-glow">
+            <div class="edu-logo">
+              <img
+                src="smpn 10.png"
+                alt="Logo SMPN 10 Kota Bengkulu"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <span class="edu-logo-fallback" style="display:none;">SMPN 10</span>
+            </div>
+            <div class="edu-info">
+              <h4>SMP Negeri 10 Kota Bengkulu</h4>
+              <p>SMPN 10 KOTA BENGKULU · 2020 – 2023</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PORTFOLIO -->
+    <section id="portfolio" class="section portfolio-section">
+      <div class="portfolio-header" data-reveal>
+        <span class="section-tag bubble-glow">02 / PORTFOLIO</span>
+        <h2>Portofolio &amp; Tech Stack</h2>
+      </div>
+
+      <div class="portfolio-switcher" role="tablist" aria-label="Kategori Portofolio" data-reveal>
+        <button
+          type="button"
+          class="portfolio-tab-btn is-active edge-glow"
+          role="tab"
+          aria-selected="true"
+          data-tab="certificates"
+        >
+          <span>Sertifikat</span>
+        </button>
+        <button
+          type="button"
+          class="portfolio-tab-btn edge-glow"
+          role="tab"
+          aria-selected="false"
+          data-tab="techstack"
+        >
+          <span>Tech Stack</span>
+        </button>
+      </div>
+
+      <!-- Konten Tab 1: 6 Sertifikat -->
+      <div class="portfolio-panel is-active" id="tab-certificates" role="tabpanel">
+        <div class="cert-grid">
+          <article class="cert-card cert-bubble-card tilt-surface edge-glow bubble-glow" tabindex="0" data-cert-img="serti 1.jpeg" data-cert-alt="Sertifikat 1">
+            <div class="cert-image-wrap">
+              <img
+                src="serti 1.jpeg"
+                alt="Sertifikat 1"
+                class="cert-img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="cert-img-fallback" style="display:none;">serti 1.jpeg</div>
+            </div>
+          </article>
+
+          <article class="cert-card cert-bubble-card tilt-surface edge-glow bubble-glow" tabindex="0" data-cert-img="serti 2.jpeg" data-cert-alt="Sertifikat 2">
+            <div class="cert-image-wrap">
+              <img
+                src="serti 2.jpeg"
+                alt="Sertifikat 2"
+                class="cert-img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="cert-img-fallback" style="display:none;">serti 2.jpeg</div>
+            </div>
+          </article>
+
+          <article class="cert-card cert-bubble-card tilt-surface edge-glow bubble-glow" tabindex="0" data-cert-img="serti 3.jpeg" data-cert-alt="Sertifikat 3">
+            <div class="cert-image-wrap">
+              <img
+                src="serti 3.jpeg"
+                alt="Sertifikat 3"
+                class="cert-img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="cert-img-fallback" style="display:none;">serti 3.jpeg</div>
+            </div>
+          </article>
+
+          <article class="cert-card cert-bubble-card tilt-surface edge-glow bubble-glow" tabindex="0" data-cert-img="serti 4.jpeg" data-cert-alt="Sertifikat 4">
+            <div class="cert-image-wrap">
+              <img
+                src="serti 4.jpeg"
+                alt="Sertifikat 4"
+                class="cert-img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="cert-img-fallback" style="display:none;">serti 4.jpeg</div>
+            </div>
+          </article>
+
+          <article class="cert-card cert-bubble-card tilt-surface edge-glow bubble-glow" tabindex="0" data-cert-img="serti 5.jpeg" data-cert-alt="Sertifikat 5">
+            <div class="cert-image-wrap">
+              <img
+                src="serti 5.jpeg"
+                alt="Sertifikat 5"
+                class="cert-img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="cert-img-fallback" style="display:none;">serti 5.jpeg</div>
+            </div>
+          </article>
+
+          <article class="cert-card cert-bubble-card tilt-surface edge-glow bubble-glow" tabindex="0" data-cert-img="serti 6.jpeg" data-cert-alt="Sertifikat 6">
+            <div class="cert-image-wrap">
+              <img
+                src="serti 6.jpeg"
+                alt="Sertifikat 6"
+                class="cert-img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="cert-img-fallback" style="display:none;">serti 6.jpeg</div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Konten Tab 2: Tech Stack -->
+      <div class="portfolio-panel" id="tab-techstack" role="tabpanel" hidden>
+        <div class="stack-grid stack-grid-four">
+          <!-- Canva -->
+          <div class="stack-item tilt-surface edge-glow bubble-glow">
+            <div class="stack-app-logo is-canva" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="64" height="64">
+                <defs>
+                  <linearGradient id="canvaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00c4cc" />
+                    <stop offset="55%" stop-color="#2c7be5" />
+                    <stop offset="100%" stop-color="#7d2ae8" />
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#canvaGrad)" />
+                <circle cx="32" cy="32" r="22" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+                <text x="32" y="37" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Instrument Serif', serif" font-style="italic" font-weight="700" font-size="16.5" letter-spacing="0.3">Canva</text>
+              </svg>
+            </div>
+            <strong>Canva</strong>
+            <p>Perancangan poster, presentasi visual &amp; konten grafis cepat.</p>
+          </div>
+
+          <!-- CapCut -->
+          <div class="stack-item tilt-surface edge-glow bubble-glow">
+            <div class="stack-app-logo is-capcut" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="64" height="64">
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="#0d1110" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+                <path d="M17 22 L47 42 M47 22 L17 42" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" />
+                <path d="M17 22 V28 M47 22 V28 M17 42 V36 M47 42 V36" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" />
+              </svg>
+            </div>
+            <strong>CapCut</strong>
+            <p>Editing video sinematik, transisi halus &amp; penyelarasan audio.</p>
+          </div>
+
+          <!-- PixelLab -->
+          <div class="stack-item tilt-surface edge-glow bubble-glow">
+            <div class="stack-app-logo is-pixellab" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="64" height="64">
+                <defs>
+                  <linearGradient id="pixelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38b6ff" />
+                    <stop offset="100%" stop-color="#0b5ed7" />
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#pixelGrad)" />
+                <text x="34" y="45" text-anchor="middle" fill="#07347a" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="34">P</text>
+                <text x="31" y="42" text-anchor="middle" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="34">P</text>
+                <rect x="41" y="16" width="6" height="6" rx="1.5" fill="#9be7ff" />
+              </svg>
+            </div>
+            <strong>PixelLab</strong>
+            <p>Tipografi 3D, manipulasi teks &amp; desain grafis presisi tinggi.</p>
+          </div>
+
+          <!-- PicsArt -->
+          <div class="stack-item tilt-surface edge-glow bubble-glow">
+            <div class="stack-app-logo is-picsart" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="64" height="64">
+                <defs>
+                  <linearGradient id="picsartGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ff2a85" />
+                    <stop offset="52%" stop-color="#9d34da" />
+                    <stop offset="100%" stop-color="#19c6e6" />
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#picsartGrad)" />
+                <path d="M25 46 V20 H34 C40.5 20 44.5 23.6 44.5 29 C44.5 34.4 40.5 38 34 38 H25" fill="none" stroke="#ffffff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="33.5" cy="29" r="3.4" fill="#ffffff" />
+              </svg>
+            </div>
+            <strong>PicsArt</strong>
+            <p>Photo manipulation, pencahayaan kontur &amp; komposit visual.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT -->
+    <section id="contact" class="section contact-section">
+      <div class="contact-header" data-reveal>
+        <span class="section-tag bubble-glow">03 / CONTACT</span>
+        <h2>Hubungi Saya</h2>
+        <p>Kirim pesan langsung atau tinggalkan komentar di papan komentar.</p>
+      </div>
+
+      <div class="contact-layout">
+        <!-- KOLOM KIRI: FORM HUBUNGI -->
+        <div class="panel contact-left-panel tilt-surface edge-glow bubble-glow" data-reveal>
+          <div class="contact-block-head">
+            <h3 class="contact-accent-title">Hubungi</h3>
+            <p class="muted">Ada yang mau didiskusikan? Langsung kirim pesan aja ya...</p>
+          </div>
+
+          <form class="direct-mail-form" id="directMailForm">
+            <div class="form-row">
+              <label for="senderName">Nama</label>
+              <div class="input-with-icon">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M5 20a7 7 0 0 1 14 0" />
+                </svg>
+                <input type="text" id="senderName" name="senderName" placeholder="Nama Anda" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="senderEmail">Email</label>
+              <div class="input-with-icon">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <polyline points="3 7 12 13 21 7" />
+                </svg>
+                <input type="email" id="senderEmail" name="senderEmail" placeholder="Email Anda" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="senderMessage">Pesan</label>
+              <div class="input-with-icon is-textarea">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                <textarea id="senderMessage" name="senderMessage" rows="4" placeholder="Pesan Anda" required></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width magnetic-btn edge-glow">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+              </svg>
+              <span>Kirim Pesan</span>
+            </button>
+            <p class="form-feedback" id="mailFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <!-- KOLOM KANAN: KOMENTAR -->
+        <div class="panel comment-box tilt-surface edge-glow bubble-glow" data-reveal>
+          <h3 class="comment-header-title">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+            </svg>
+            <span>Komentar (<span id="commentCount">0</span>)</span>
+          </h3>
+
+          <form id="commentForm" class="comment-form">
+            <div class="form-row">
+              <label for="commentAuthor">Nama</label>
+              <input type="text" id="commentAuthor" placeholder="Masukkan nama kamu" required />
+            </div>
+
+            <div class="form-row">
+              <label for="commentText">Komentar</label>
+              <textarea id="commentText" rows="4" placeholder="Tulis komentar kamu di sini..." required></textarea>
+            </div>
+
+            <div class="form-row">
+              <label for="commentAvatarInput">Foto Profil (opsional)</label>
+              <label class="file-upload-btn edge-glow" for="commentAvatarInput">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+                <span id="avatarFileName">Pilih Foto Profil</span>
+              </label>
+              <input type="file" id="commentAvatarInput" accept="image/*" hidden />
+              <small class="file-upload-hint">Ukuran file maksimal 5 MB</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width magnetic-btn edge-glow">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+              </svg>
+              <span>Kirim Komentar</span>
+            </button>
+          </form>
+
+          <div class="comment-list" id="commentList" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p><strong>ANANDRA.PORTFOLIO</strong> &mdash;</p>
+      <p class="footer-copy">&copy; <span id="yearNow"></span> Muhammad Anandra Hardyansyah.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Pratinjau Gambar Sertifikat -->
+  <div class="modal-backdrop" id="certModal" hidden>
+    <div class="modal-card cert-modal-card bubble-glow" role="dialog" aria-modal="true" aria-label="Pratinjau Sertifikat">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup pratinjau">&times;</button>
+      <div class="modal-cert-frame">
+        <img id="modalCertImg" src="" alt="Pratinjau Sertifikat" />
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
